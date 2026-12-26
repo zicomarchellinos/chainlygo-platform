@@ -51,3 +51,23 @@ test("status reports waiting and active", () => {
   wl.join("a"); wl.join("b");
   assert.deepStrictEqual(wl.status(), { waiting: 1, active: 1, capacity: 1 });
 });
+const { protectionFee, roundUpDonation, installment, bestVoucher } = require("../src/go");
+test("checkout8 proteksi dan round-up exact", () => {
+  assert.strictEqual(protectionFee(500000), 15000);
+  assert.strictEqual(protectionFee(1000000), 30000);
+  assert.strictEqual(roundUpDonation(527500), 500);
+  assert.strictEqual(roundUpDonation(528000), 0);
+});
+test("checkout8 cicilan 3/6/12 exact", () => {
+  assert.deepStrictEqual(installment(528000, 12), { tenor: 12, rate: 0.01, total: 591360, monthly: 49280, interest: 63360 });
+  assert.strictEqual(installment(300000, 3).monthly, 100000);
+  assert.strictEqual(installment(300000, 6).total, 309000);
+});
+test("checkout8 voucher terbaik", () => {
+  const now = Date.now();
+  const vs = [
+    { code: "A", type: "nominal", value: 10000, minSpend: 0, cats: [], status: "available", expiresAt: now + 1000 },
+    { code: "B", type: "nominal", value: 50000, minSpend: 0, cats: [], status: "available", expiresAt: now + 1000 },
+  ];
+  assert.strictEqual(bestVoucher(vs, "pesawat", 500000, now).voucher.code, "B");
+});

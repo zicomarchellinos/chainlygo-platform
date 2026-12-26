@@ -94,3 +94,27 @@ class WaitingList {
   status() { this.expire(); return { waiting: this.queue.length, active: this.active.size, capacity: this.capacity }; }
 }
 module.exports = { CATEGORIES, PROMOS, ADDONS, quote, WaitingList };
+/* Checkout 8 fitur: proteksi, round-up, cicilan kartu, voucher terbaik. */
+function protectionFee(subtotal) { return Math.max(15000, Math.round(subtotal * 0.03)); }
+function roundUpDonation(total) { return total > 0 ? (1000 - (total % 1000)) % 1000 : 0; }
+function installment(total, tenor) {
+  const rate = tenor === 3 ? 0 : tenor === 6 ? 0.005 : tenor === 12 ? 0.01 : null;
+  if (rate === null) throw new Error("tenor harus 3, 6, atau 12");
+  const instTotal = Math.round(total * (1 + rate * tenor));
+  return { tenor, rate, total: instTotal, monthly: Math.ceil(instTotal / tenor), interest: instTotal - total };
+}
+function bestVoucher(vouchers, cat, subtotal, now = Date.now()) {
+  let best = null, bestAmt = 0;
+  for (const v of vouchers || []) {
+    if (v.status !== "available" || v.expiresAt <= now) continue;
+    if (v.minSpend && subtotal < v.minSpend) continue;
+    if (v.cats && v.cats.length && !v.cats.includes(cat)) continue;
+    const amt = v.type === "percent" ? Math.min(v.max || Infinity, Math.round(subtotal * v.value / 100)) : Math.min(v.value, subtotal);
+    if (amt > bestAmt) { bestAmt = amt; best = v; }
+  }
+  return best ? { voucher: best, amount: bestAmt } : null;
+}
+module.exports.protectionFee = protectionFee;
+module.exports.roundUpDonation = roundUpDonation;
+module.exports.installment = installment;
+module.exports.bestVoucher = bestVoucher;
