@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="chainlygo-version" content="20261226-checkout8-profile-v9">
+<meta name="chainlygo-version" content="20261226-traveloka-v10">
 <title>ChainlyGo: Tiket dan Rental, Pesawat, Hotel, Kereta, Bioskop, Kapal, Konser, Rental</title>
 <meta name="description" content="ChainlyGo demo: tiket pesawat, hotel, kereta, bioskop, kapal, konser, plus rental mobil, motor, PS5, PS4, dan iPhone. Bayar hanya pakai Saldo ChainlyGo, Kartu ChainlyCard, atau QRIS by ChainlySecure.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230064d2'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='white' text-anchor='middle'%3ECT%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230194f3'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='white' text-anchor='middle'%3ECT%3C/text%3E%3C/svg%3E">
 <style>
 :root{--blue:#0064d2;--blue-d:#004eaa;--blue-bg:#e8f2fd;--yellow:#fedd00;--orange:#ff7a00;--ink:#1b1f23;--mut:#5c6770;--line:#dfe5ea;--bg:#f4f7fa;--ok:#0a7d4f;--bad:#c0392b}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -168,6 +168,119 @@ h1.page{font-size:24px;margin:20px 0 6px;letter-spacing:-.4px}
 #payBtn{min-height:58px;font-size:17px;font-weight:800}
 #payBtn:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:420px){.pinboxes{gap:6px}.pinboxes input{height:60px;min-height:60px;font-size:25px}.pinboxes button{min-width:50px;min-height:60px}}
+
+/* ikon/logo metode pembayaran */
+.payico{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;margin-right:8px;background:#fff;border:1px solid #d8dce2;border-radius:6px;padding:3px 7px;min-height:26px;box-sizing:border-box;line-height:1}
+.payico svg{flex:none;display:block}
+.payico .qristxt{font-weight:900;font-style:italic;color:#ed1c24;letter-spacing:.4px;font-size:13px}
+.payico .visatxt{font-weight:900;font-style:italic;color:#1a1f71;font-size:12px}
+.payico .icotxt{font-size:11px;font-weight:800;color:#344054}
+/* ===== ChainlyGo ala Traveloka (2026-12-26) antislop: flat, 1 aksen oranye CTA ===== */
+:root{--blue:#0194f3;--blue-d:#0070c9;--blue-bg:#e5f4fe;--orange:#ff5e1f;--ink:#1b1f23;--mut:#687176;--line:#e3e8ec;--bg:#f7f9fa}
+body{background:var(--bg);font-size:15px}
+.wrap{max-width:1180px}
+header.top{border-bottom:0;box-shadow:0 1px 6px rgba(3,18,26,.08)}
+.topbar{height:64px}
+.logo{color:var(--blue);font-size:27px;font-weight:800}
+.logo span{color:var(--orange)}
+.pillbtn{border:0;color:var(--blue-d);font-weight:700}
+.pillbtn:hover{background:var(--blue-bg)}
+.avatar{background:var(--blue)}
+.subnav{border-top:0;background:#fff;padding-bottom:2px}
+.menugroup{border:0;background:#fff;color:var(--mut);font-weight:600;padding:8px 12px}
+.menugroup.open{color:var(--blue);background:var(--blue-bg)}
+.subchip{border:0;background:var(--bg);color:var(--ink)}
+.subchip.on{background:var(--blue);color:#fff}
+/* hero Traveloka: biru cerah flat, widget putih melayang */
+.hero{background:var(--blue);padding:34px 0 0}
+.hero h1{font-size:clamp(24px,4vw,34px);font-weight:800}
+.hero p{color:#d6efff;margin-bottom:22px}
+.searchcard{border-radius:12px;padding:0 20px 20px;margin-bottom:-8px;box-shadow:0 6px 24px rgba(3,18,26,.16);position:relative;z-index:2}
+.tabs{border-bottom:1px solid var(--line);margin:0 -20px;padding:6px 14px 0;gap:6px}
+.tab{border-bottom:0;border-radius:10px 10px 0 0;padding:10px 14px;min-height:64px;font-size:13px;color:var(--mut)}
+.tab .ic{font-size:24px;width:44px;height:44px;border-radius:50%;background:#f0f4f7;display:flex;align-items:center;justify-content:center}
+.tab.on{color:var(--blue-d);font-weight:800;box-shadow:inset 0 -3px 0 var(--blue)}
+.tab.on .ic{background:var(--blue-bg)}
+.formgrid{gap:14px;margin-top:18px}
+.field label{font-size:12px;color:var(--mut);text-transform:none;letter-spacing:0;font-weight:600}
+.field input,.field select{border:1px solid #cbd5db;border-radius:8px;height:52px;font-weight:600;color:var(--ink)}
+.field input:focus,.field select:focus{border-color:var(--blue);outline:2px solid #bfe3fd}
+.swapbtn{border:1px solid var(--line);color:var(--blue);box-shadow:0 2px 8px rgba(3,18,26,.12);font-weight:800}
+.btn{background:var(--orange);border-radius:8px;height:52px;font-size:16px;font-weight:800;box-shadow:none}
+.btn:hover{background:#e64e12}
+.btn-blue{background:var(--blue)}.btn-blue:hover{background:var(--blue-d)}
+.btn-ghost{background:#fff;color:var(--blue-d);border:1px solid var(--blue)}
+.btn-ghost:hover{background:var(--blue-bg)}
+.btn-sm{height:42px;font-size:14px}
+/* grid produk ala Traveloka */
+.prodgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;background:#fff;border-radius:12px;padding:18px 12px 10px;margin-top:22px;box-shadow:0 1px 4px rgba(3,18,26,.06)}
+.proditem{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 2px;font-size:13px;font-weight:600;color:var(--ink);min-height:84px;border-radius:10px}
+.proditem:hover{background:var(--bg)}
+.proditem .pic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px}
+section.blk{padding:30px 0 4px}
+.blk h2{font-size:22px;font-weight:800}
+.blk .sub{margin-bottom:16px}
+/* promo carousel geser */
+.promos{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.promos::-webkit-scrollbar{display:none}
+.promo{flex:0 0 min(340px,86vw);scroll-snap-align:start;border-radius:12px;min-height:132px}
+.promo .code{background:#fff;color:var(--ink)}
+.featgrid{gap:14px}
+.featcard{border:0;border-radius:12px;padding:18px;box-shadow:0 1px 4px rgba(3,18,26,.06);min-height:104px}
+.featcard:hover{box-shadow:0 4px 16px rgba(3,18,26,.10)}
+.featcard b{color:var(--blue-d);font-size:16px}
+.flashbar{background:#073e68;border-radius:12px}
+.flashbar .cd{color:#ffb020}
+.dests{gap:14px}
+.dest{border:0;border-radius:12px;box-shadow:0 1px 4px rgba(3,18,26,.08)}
+.dest .ph{height:128px}
+.deals{gap:14px}
+.deal{border:0;border-radius:12px;padding:16px;box-shadow:0 1px 4px rgba(3,18,26,.06)}
+.deal:hover{box-shadow:0 4px 16px rgba(3,18,26,.10)}
+.price{color:var(--orange);font-size:19px}
+.badge{background:#fff1e8;color:#c2440e;border-radius:4px}
+.badge.blue{background:var(--blue-bg);color:var(--blue-d)}
+.panel{border:0;border-radius:12px;box-shadow:0 1px 4px rgba(3,18,26,.06)}
+.result{border:0;border-radius:12px;box-shadow:0 1px 4px rgba(3,18,26,.06);padding:18px}
+.result:hover{box-shadow:0 4px 16px rgba(3,18,26,.10)}
+.times .dur{border-top-color:#c4d6e2}
+.chip{border:1px solid var(--line);background:#fff}
+.chip.on{background:var(--blue);border-color:var(--blue)}
+.room,.zone{border-radius:10px}
+.room.sel,.zone.sel{border-color:var(--blue);background:var(--blue-bg)}
+.payopt{border-radius:10px}
+.payopt.sel{border-color:var(--blue);background:var(--blue-bg)}
+.steps span{border:0;box-shadow:0 1px 3px rgba(3,18,26,.06)}
+.steps span.on{background:var(--blue)}
+h1.page{font-size:26px;font-weight:800}
+.eticket{border:0;border-radius:12px;box-shadow:0 1px 6px rgba(3,18,26,.08)}
+.eticket .head{background:var(--blue)}
+.bookrow{border:0;border-radius:12px;box-shadow:0 1px 4px rgba(3,18,26,.06)}
+.notif{border:0;border-radius:10px;box-shadow:0 1px 3px rgba(3,18,26,.05)}
+.notif.unread{border-left:4px solid var(--blue)}
+.empty{border-radius:12px}
+.modal{border-radius:16px 16px 0 0}
+@media(min-width:640px){.modal{border-radius:16px}}
+.progress i{background:var(--blue)}
+.pass{border-color:var(--blue)}
+footer{background:#073e68;color:#bcd9ef}
+.pinboxes input:focus{border-color:#0194f3;outline:3px solid rgba(1,148,243,.2)}
+@media(max-width:860px){
+ .prodgrid{grid-template-columns:repeat(4,1fr);padding:14px 8px 6px}
+ .promos,.deals{display:flex}
+ .deals{flex-direction:column}
+ .hero{padding-top:24px}
+ .searchcard{padding:0 14px 16px}
+ .tabs{margin:0 -14px;padding:4px 8px 0}
+ .tab{padding:8px 9px;min-height:60px}
+ .bottomnav{box-shadow:0 -1px 8px rgba(3,18,26,.08);border-top:0}
+ .bottomnav button.on{color:var(--blue)}
+ .swapbtn{width:44px;height:44px;border-radius:50%}
+ .field:has(>.swapbtn){align-items:center}
+ .field:has(>.swapbtn) label{display:none}
+ .pillbtn{white-space:nowrap;padding:7px 8px;font-size:14px}
+ .logo{font-size:23px}
+}
 </style>
 </head>
 <body>
@@ -197,6 +310,24 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 <script>
 "use strict";
 /* ChainlyTiket demo. Layout inspired by tiket.com at owner request, original Chainly branding, no copied assets. */
+
+/* Badge ikon pembayaran (SVG orisinal, bukan aset logo pihak ketiga) */
+function payIcon(kind){
+ var qr='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="none" stroke="#111" stroke-width="1.6"/><rect x="3" y="3" width="2" height="2" fill="#111"/><rect x="11" y="1" width="6" height="6" fill="none" stroke="#111" stroke-width="1.6"/><rect x="13" y="3" width="2" height="2" fill="#111"/><rect x="1" y="11" width="6" height="6" fill="none" stroke="#111" stroke-width="1.6"/><rect x="3" y="13" width="2" height="2" fill="#111"/><rect x="11" y="11" width="2.4" height="2.4" fill="#111"/><rect x="14.6" y="14.6" width="2.4" height="2.4" fill="#111"/></svg>';
+ var card='<svg width="24" height="17" viewBox="0 0 24 17" aria-hidden="true"><rect x="0.7" y="0.7" width="22.6" height="15.6" rx="2.5" fill="#14306b"/><rect x="0.7" y="3.6" width="22.6" height="3" fill="#0b1e45"/><rect x="3" y="9.5" width="5" height="3.6" rx="0.8" fill="#f2c94c"/></svg>';
+ var mc='<svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><circle cx="10" cy="8" r="6.5" fill="#eb001b"/><circle cx="16" cy="8" r="6.5" fill="#f79e1b" fill-opacity="0.85"/></svg>';
+ var wallet='<svg width="20" height="17" viewBox="0 0 20 17" aria-hidden="true"><rect x="0.8" y="2.2" width="18.4" height="13" rx="2.5" fill="#0b6e4f"/><rect x="11" y="6.2" width="8.2" height="5" rx="2" fill="#095c42"/><circle cx="14.6" cy="8.7" r="1.3" fill="#fff"/></svg>';
+ var bank='<svg width="20" height="17" viewBox="0 0 20 17" aria-hidden="true"><path d="M10 1 19 6H1Z" fill="#14306b"/><rect x="3" y="7.5" width="2.4" height="6" fill="#14306b"/><rect x="8.8" y="7.5" width="2.4" height="6" fill="#14306b"/><rect x="14.6" y="7.5" width="2.4" height="6" fill="#14306b"/><rect x="1" y="14.6" width="18" height="1.8" fill="#14306b"/></svg>';
+ var clock='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.6" fill="none" stroke="#6d28d9" stroke-width="2"/><path d="M9 4.8V9l3.2 2" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/></svg>';
+ var coin='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.8" fill="#f5b301"/><circle cx="9" cy="9" r="5.6" fill="none" stroke="#b97e04" stroke-width="1.4"/><path d="M9 5.6l1 2.1 2.3.3-1.7 1.6.4 2.3L9 10.8l-2 1.1.4-2.3L5.7 8l2.3-.3Z" fill="#fff7dd"/></svg>';
+ if(kind==="qris")return '<span class="payico" aria-label="QRIS">'+qr+'<span class="qristxt">QRIS</span></span>';
+ if(kind==="card")return '<span class="payico" aria-label="Kartu Mastercard Visa">'+card+mc+'<span class="visatxt">VISA</span></span>';
+ if(kind==="wallet")return '<span class="payico" aria-label="Saldo dompet">'+wallet+'</span>';
+ if(kind==="va")return '<span class="payico" aria-label="Virtual Account bank">'+bank+'<span class="icotxt">VA</span></span>';
+ if(kind==="paylater")return '<span class="payico" aria-label="PayLater cicilan">'+clock+'<span class="icotxt">PayLater</span></span>';
+ if(kind==="points")return '<span class="payico" aria-label="Poin">'+coin+'<span class="icotxt">Poin</span></span>';
+ return '<span class="payico">'+wallet+'</span>'}
+
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function lsObj(k){return lsGet(k,null)}
@@ -209,7 +340,7 @@ function fmtDate(iso){if(!iso)return"";var d=new Date(iso+"T00:00:00");return d.
 function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h}
 function rng(seed){var h=hash(seed);return function(){h=(h*1103515245+12345)>>>0;return h/4294967296}}
 function toast(msg){var b=document.getElementById("toastbox");b.innerHTML='<div class="toast" role="status">'+esc(msg)+"</div>";setTimeout(function(){b.innerHTML=""},3400)}
-var CG_VERSION="20261226-checkout8-profile-v9";
+var CG_VERSION="20261226-traveloka-v10";
 function cgSaveResume(){try{readPassengers()}catch(e){}
  lsSet("chainlygo_resume_v1",{draft:UI.draft,queue:QUEUE,view:UI.view,at:Date.now()})}
 function cgRestoreResume(){var r=lsObj("chainlygo_resume_v1");if(!r||!r.draft)return false;
@@ -542,21 +673,24 @@ function swapRoute(){var t=UI.form.from;UI.form.from=UI.form.to;UI.form.to=t;ren
 function swapTrain(){var t=UI.form.stFrom;UI.form.stFrom=UI.form.stTo;UI.form.stTo=t;render()}
 function swapPort(){var t=UI.form.portFrom;UI.form.portFrom=UI.form.portTo;UI.form.portTo=t;render()}
 function viewHome(){
- var promos=[["#0064d2","Diskon tiket pesawat","Semua rute domestik dan internasional","TIKET10"],
+ var promos=[["#0194f3","Diskon tiket pesawat","Semua rute domestik dan internasional","TIKET10"],
   ["#0a7d4f","Liburan hemat 15%","Hotel, kereta, dan kapal pilihan","LIBURAN"],
-  ["#7a3ea1","Pengguna Chainly","Tambahan diskon pakai poin dan kode","CHAINLY"]];
+  ["#ff5e1f","Pengguna Chainly","Tambahan diskon pakai poin dan kode","CHAINLY"]];
  var dests=[["Bali","Pantai dan budaya",200],["Yogyakarta","Kuliner dan heritage",150],["Singapura","City trip akhir pekan",210],["Tokyo","Musim sakura",330]];
  var deals=genFlights(UI.form).slice(0,3).concat(genHotels(UI.form).slice(0,3));
  return (checkoutDraft()?'<div class="wrap" style="padding-top:14px"><div class="panel">Draft checkout tersimpan '
   +new Date(checkoutDraft().savedAt).toLocaleString("id-ID")+' — '+esc(checkoutDraft().draft.item.title)
   +' <button class="btn btn-blue btn-sm" onclick="resumeCheckoutDraft()">Lanjut draft</button>'
   +' <button class="btn btn-ghost btn-sm" onclick="deleteCheckoutDraft()">Hapus</button></div></div>':"")
- +'<div class="hero"><div class="wrap"><h1>Mau ke mana hari ini?</h1>'
- +"<p>Pesawat, hotel, kereta, bioskop, kapal, konser, dan rental mobil/motor/PS/iPhone dalam satu akun ChainlySSO.</p>"
+ +'<div class="hero"><div class="wrap"><h1>Wujudkan perjalananmu bersama ChainlyGo</h1>'
+ +"<p>Tiket pesawat, hotel, kereta api, bioskop, kapal, konser, sampai rental mobil, motor, PS, dan iPhone. Satu akun ChainlySSO.</p>"
  +'<div class="searchcard" id="searchcard"><div class="tabs" role="tablist">'
  +CATS.map(function(c){return '<button role="tab" aria-selected="'+(UI.cat===c.id)+'" class="tab'+(UI.cat===c.id?" on":"")+'" onclick="setCat(\''+c.id+'\')"><span class="ic">'+c.icon+"</span>"+c.label+"</button>"}).join("")
  +"</div>"+searchForm()+"</div></div></div>"
- +'<div class="wrap"><section class="blk"><h2>Promo untuk kamu</h2><p class="sub">Pakai kodenya saat checkout. Demo, syarat dan ketentuan contoh.</p><div class="promos">'
+ +'<div class="wrap"><nav class="prodgrid" aria-label="Produk ChainlyGo">'
+ +[["pesawat","✈️","#e5f4fe"],["hotel","🏨","#e8f7ee"],["kereta","🚆","#fff4e0"],["bioskop","🎬","#fde8ef"],["kapal","🚢","#e0f2f7"],["konser","🎤","#f0e8fd"],["rental","🚗","#e8f7ee"],["flash","⚡","#fff1e8"]]
+   .map(function(x){return '<button class="proditem" onclick="'+(x[0]==="flash"?"go('flash')":"setCat('"+x[0]+"')")+'"><span class="pic" style="background:'+x[2]+'">'+x[1]+'</span>'+(x[0]==="flash"?"Flash Sale":catLabel(x[0]))+"</button>"}).join("")
+ +'</nav><section class="blk"><h2>Promo untuk kamu</h2><p class="sub">Pakai kodenya saat checkout. Demo, syarat dan ketentuan contoh.</p><div class="promos">'
  +promos.map(function(p){return '<button class="promo" style="background:'+p[0]+'" onclick="copyPromo(\''+p[3]+'\')"><span><b>'+p[1]+"</b><br><small>"+p[2]+'</small></span><span class="code">'+p[3]+"</span></button>"}).join("")
  +'</div></section>'
  +'<section class="blk"><h2>Fitur ChainlyGo</h2><p class="sub">Pantau harga, rencanakan trip, kumpulkan tier GoPoints, dan war flash sale.</p><div class="featgrid">'
@@ -566,9 +700,9 @@ function viewHome(){
    ["loyalty","GoPoints "+loyaltyTier().name,"Diskon tier otomatis di checkout, saldo "+points().balance.toLocaleString("id-ID")+" poin"]]
   .map(function(f){return '<button class="featcard" onclick="go(\''+f[0]+'\')"><b>'+f[1]+'</b><span>'+f[2]+'</span></button>'}).join("")
  +'</div></section>'+flashSection()
- +'<section class="blk"><h2>Destinasi populer</h2><p class="sub">Ketuk untuk cari pesawat ke sana.</p><div class="dests">'
+ +'<section class="blk"><h2>Destinasi impianmu</h2><p class="sub">Ketuk untuk cari pesawat ke sana.</p><div class="dests">'
  +dests.map(function(d){return '<button class="dest" onclick="destSearch(\''+d[0]+"')\"><span class=ph style=\"background:hsl("+d[2]+",55%,38%)\">"+d[0]+'</span><span class="bd"><small>'+d[1]+"</small></span></button>"}).join("")
- +'</div></section><section class="blk"><h2>Penawaran hari ini</h2><p class="sub">Harga demo per orang atau per malam, belum termasuk pajak dan biaya layanan.</p><div class="deals">'
+ +'</div></section><section class="blk"><h2>Penawaran spesial hari ini</h2><p class="sub">Harga demo per orang atau per malam, belum termasuk pajak dan biaya layanan.</p><div class="deals">'
  +deals.map(function(d){return '<button class="deal" onclick="openDeal(\''+d.cat+"','"+d.id+'\')"><span class="badge blue">'+catIcon(d.cat)+" "+catLabel(d.cat)+'</span><div class="route" style="margin-top:8px">'+esc(d.title)+'</div><div class="meta">'+esc(d.from?d.from+" → "+d.to:(d.city+" · "+d.area))+'</div><div class="price">'+rp(d.price)+' <small>'+(d.cat==="hotel"?"/malam":"/orang")+"</small></div></button>"}).join("")
  +"</div></section></div>"}
 function copyPromo(code){UI.promoCode=code;toast("Kode "+code+" siap dipakai saat checkout")}
@@ -1065,7 +1199,7 @@ function viewCheckout(){var d=UI.draft;
      var ok=voucherEligible(v,d.item.cat,t.subtotal);
      return '<option value="'+v.id+'"'+(d.voucherId===v.id?" selected":"")+(ok?"":" disabled")+'>'+esc(v.code)+" - "+esc(v.label)+(ok?"":" (syarat belum terpenuhi)")+"</option>"}).join("")
    +'</select><span class="note"><a href="#" onclick="go(\'vouchers\');return false">Lihat / klaim Voucher Saya</a></span>',"c12")
- +fld("Bayar pakai poin sebagian (saldo "+pts.toLocaleString("id-ID")+", 100 poin = Rp1.000)",
+ +fld(payIcon("points")+"Bayar pakai poin sebagian (saldo "+pts.toLocaleString("id-ID")+", 100 poin = Rp1.000)",
    '<input id="pointsRange" type="range" min="0" max="'+Math.min(pts,Math.ceil((t.subtotal+t.tax+t.fee-t.discount-(t.vdiscount||0))/10))+'" step="100" value="'+t.pointsUse+'" oninput="document.getElementById(\'pointsInput\').value=this.value" onchange="applyPoints()">'
    +'<input id="pointsInput" type="number" min="0" step="100" value="'+d.pointsUse+'">'
    +'<span class="note">Geser untuk bayar sebagian pakai poin, sisanya pakai Saldo ChainlyGo / Kartu ChainlyCard / QRIS. Poin menutup total = tanpa metode lain.</span>',"c6")
@@ -1082,10 +1216,10 @@ function viewCheckout(){var d=UI.draft;
  +'<div class="err" id="promoErr"></div></section>'
  +'<section class="panel"><h2 style="margin-top:0;font-size:18px">Metode pembayaran</h2>'
  +'<p class="note">Pembayaran hanya bisa pakai Saldo ChainlyGo, Kartu ChainlyCard, atau QRIS by ChainlySecure.</p>'
- +payOpt("gobalance","💰 Saldo ChainlyGo","Saldo "+rp(goWallet().balance)+(goWallet().balance<t.total?" (kurang, top up dulu)":""),
+ +payOpt("gobalance",payIcon("wallet")+"Saldo ChainlyGo","Saldo "+rp(goWallet().balance)+(goWallet().balance<t.total?" (kurang, top up dulu)":""),
    d.pay==="gobalance"?fld("PIN (demo)",'<div class="pinboxes"><input class="pinbox" data-i="0" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit PIN 1" oninput="pinBoxInput(this)" onkeydown="pinBoxKey(event,this)" onpaste="pinBoxPaste(event)"><input class="pinbox" data-i="1" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit PIN 2" oninput="pinBoxInput(this)" onkeydown="pinBoxKey(event,this)" onpaste="pinBoxPaste(event)"><input class="pinbox" data-i="2" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit PIN 3" oninput="pinBoxInput(this)" onkeydown="pinBoxKey(event,this)" onpaste="pinBoxPaste(event)"><input class="pinbox" data-i="3" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit PIN 4" oninput="pinBoxInput(this)" onkeydown="pinBoxKey(event,this)" onpaste="pinBoxPaste(event)"><input class="pinbox" data-i="4" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit PIN 5" oninput="pinBoxInput(this)" onkeydown="pinBoxKey(event,this)" onpaste="pinBoxPaste(event)"><input class="pinbox" data-i="5" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit PIN 6" oninput="pinBoxInput(this)" onkeydown="pinBoxKey(event,this)" onpaste="pinBoxPaste(event)"><button type="button" aria-label="Tampil atau sembunyi PIN" onclick="togglePinShow(this)">👁</button></div><input id="bankPin" type="hidden"><div class="pinhint" id="pinHint">Masukkan 6 digit PIN demo.</div><span class="note"><a href="#" onclick="go(\'wallet\');return false">Top up Saldo ChainlyGo</a></span>',"c6"):"")
- +payOpt("chainlycard","💳 Kartu ChainlyCard","Debit / kredit ChainlyCard, verifikasi 3D Secure lewat Chainly Secure",cardExtra)
- +payOpt("qris","▦ QRIS by ChainlySecure","Dialihkan ke Chainly Secure, QR muncul di sana, scan pakai ChainlyBank.")
+ +payOpt("chainlycard",payIcon("card")+"Kartu ChainlyCard","Debit / kredit ChainlyCard, verifikasi 3D Secure lewat Chainly Secure",cardExtra)
+ +payOpt("qris",payIcon("qris")+"QRIS by ChainlySecure","Dialihkan ke Chainly Secure, QR muncul di sana, scan pakai ChainlyBank.")
  +'<div class="err" id="payErr"></div></section></div>'
  +'<aside class="panel"><h2 style="margin-top:0;font-size:18px">'+catIcon(d.item.cat)+" "+esc(d.item.title)+'</h2>'
  +'<p class="note">'+esc(detailLine(d.item))+"</p>"+summaryHtml()
