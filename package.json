@@ -1,0 +1,1 @@
+{"description":"ChainlyGo demo: tiket pesawat, hotel, kereta, bioskop, kapal, konser, dan rental mobil/motor/PS5/PS4/iPhone. Antrian virtual checkout, bundling, e-tiket.","engines":{"node":">=18"},"name":"chainlygo-platform","private":true,"scripts":{"start":"node src/server.js","test":"node --test tests/go.test.js"},"version":"1.0.0"}
